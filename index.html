@@ -86,7 +86,51 @@ const DATA = {
     }
   ],
 
-  research: [
+  // Research & Projects: one list. Order = display order.
+  // featured: true and Research items render as full-width cards; others in the 2-column grid.
+  work: [
+    {
+      id: "signify",
+      featured: true,
+      title: "Signify: AI-Powered Sign Language Recognition",
+      org: "Team project",
+      role: "Machine Learning & Backend Developer",
+      dates: "Nov 2026 – Present",
+      categories: ["Computer Vision", "Edge AI", "Web"],
+      icon: "hand",
+      image: "", // TODO (optional): e.g. "images/signify-demo.png"
+      summary: "An AI-powered sign language recognition platform that helps deaf individuals and healthcare providers communicate.",
+      // gallery: first image is the primary preview; click any image for full resolution.
+      // galleryLayout "split": side by side (60:40) on desktop, stacked on mobile.
+      galleryLayout: "split",
+      gallery: [
+        {
+          src: "images/signify-live-demo.webp", width: 2048, height: 986,
+          label: "Live application",
+          alt: "Signify running in a browser: a live webcam view labeled 'Recognition runs on this device' with capture controls, beside a conversation panel showing speaker and patient messages, a tap-to-speak control, and text-to-speech voice options.",
+          caption: "Live demonstration of browser-based ASL recognition and bidirectional communication."
+        },
+        {
+          src: "images/signify-interface-overview.webp", width: 818, height: 586,
+          label: "Conceptual interface",
+          alt: "Simplified illustration of Signify: a live camera panel with a signing figure, a recognition result reading HELLO, and a doctor–patient conversation panel.",
+          caption: "Conceptual overview of Signify's sign language recognition and bidirectional communication interface."
+        }
+      ],
+      metrics: [
+        { value: "72.1%", label: "Top-1 accuracy · unseen signers" },
+        { value: "85.3%", label: "Top-3 accuracy · unseen signers" },
+        { value: "250", label: "Signs in the word recognition model" }
+      ],
+      bullets: [
+        "Implemented real-time ASL recognition supporting 250 signs in the word recognition model.",
+        "Developed a real-time gesture recognition pipeline using MediaPipe and ONNX Runtime.",
+        "Implemented browser-based inference so recognition runs locally on users' devices, with no dedicated backend inference server.",
+        "Designed a bidirectional communication experience: top-three predictions, manual corrections, speech-to-text, text-to-speech, conversation history, and AI-assisted sentence construction."
+      ],
+      tags: ["Python", "FastAPI", "MediaPipe", "ONNX Runtime", "TypeScript", "Web Workers", "OpenAI API"],
+      links: { code: "https://github.com/Erm-Huh/Signify", demo: "", site: "https://usesignify.com/" }
+    },
     {
       id: "mri",
       title: "Domain Generalization and Model Optimization for MRI Segmentation",
@@ -172,51 +216,6 @@ const DATA = {
       ongoing: [],
       tags: ["Large Language Models", "Multi-Agent Simulation", "Agent-Based Modeling", "Behavioral Modeling", "Health Intervention Strategies", "2D Simulation Environment"],
       links: { code: "", demo: "", site: "" }
-    }
-  ],
-
-  projects: [
-    {
-      id: "signify",
-      featured: true,
-      title: "Signify: AI-Powered Sign Language Recognition",
-      org: "Team project",
-      role: "Machine Learning & Backend Developer",
-      dates: "Nov 2026 – Present",
-      categories: ["Computer Vision", "Edge AI", "Web"],
-      icon: "hand",
-      image: "", // TODO (optional): e.g. "images/signify-demo.png"
-      summary: "An AI-powered sign language recognition platform that helps deaf individuals and healthcare providers communicate.",
-      // gallery: first image is the primary preview; click any image for full resolution.
-      // galleryLayout "split": side by side (60:40) on desktop, stacked on mobile.
-      galleryLayout: "split",
-      gallery: [
-        {
-          src: "images/signify-live-demo.webp", width: 2048, height: 986,
-          label: "Live application",
-          alt: "Signify running in a browser: a live webcam view labeled 'Recognition runs on this device' with capture controls, beside a conversation panel showing speaker and patient messages, a tap-to-speak control, and text-to-speech voice options.",
-          caption: "Live demonstration of browser-based ASL recognition and bidirectional communication."
-        },
-        {
-          src: "images/signify-interface-overview.webp", width: 818, height: 586,
-          label: "Conceptual interface",
-          alt: "Simplified illustration of Signify: a live camera panel with a signing figure, a recognition result reading HELLO, and a doctor–patient conversation panel.",
-          caption: "Conceptual overview of Signify's sign language recognition and bidirectional communication interface."
-        }
-      ],
-      metrics: [
-        { value: "72.1%", label: "Top-1 accuracy · unseen signers" },
-        { value: "85.3%", label: "Top-3 accuracy · unseen signers" },
-        { value: "250", label: "Signs in the word recognition model" }
-      ],
-      bullets: [
-        "Implemented real-time ASL recognition supporting 250 signs in the word recognition model.",
-        "Developed a real-time gesture recognition pipeline using MediaPipe and ONNX Runtime.",
-        "Implemented browser-based inference so recognition runs locally on users' devices, with no dedicated backend inference server.",
-        "Designed a bidirectional communication experience: top-three predictions, manual corrections, speech-to-text, text-to-speech, conversation history, and AI-assisted sentence construction."
-      ],
-      tags: ["Python", "FastAPI", "MediaPipe", "ONNX Runtime", "TypeScript", "Web Workers", "OpenAI API"],
-      links: { code: "https://github.com/Erm-Huh/Signify", demo: "", site: "https://usesignify.com/" }
     },
     {
       id: "roadside",
@@ -297,6 +296,7 @@ const DATA = {
       links: { code: "", demo: "", site: "" }
     }
   ],
+
 
   skills: {
     "Languages": ["Python", "C", "C++", "Java", "TypeScript", "HTML", "Verilog", "MATLAB", "SQL", "R"],
@@ -472,12 +472,9 @@ h2 { font-size: clamp(30px, 4.2vw, 42px); margin-bottom: 14px; }
   .hero-portrait:empty { display: none; } /* no blank gap on small screens until a portrait is added */
 }
 
-/* Selected Work: one heading over Research + Projects */
-#work { padding-bottom: 0; }
+/* Research & Projects: one unified section */
 #work h2 { font-size: clamp(34px, 5vw, 52px); margin-bottom: 12px; }
-#work .lede { margin-bottom: 0; }
-#work + section { border-top: 0; padding-top: clamp(36px, 5vw, 56px); }
-#research h2, #projects h2 { font-size: clamp(24px, 3vw, 32px); }
+#work .lede { margin-bottom: 28px; }
 
 /* ---------- About ---------- */
 .about-grid { display: grid; grid-template-columns: 1fr 1.9fr; gap: clamp(28px, 5vw, 72px); }
@@ -635,6 +632,7 @@ h2 { font-size: clamp(30px, 4.2vw, 42px); margin-bottom: 14px; }
 .research-list { display: grid; gap: 24px; }
 .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 22px; }
 .grid:empty { display: none; }
+.grid { align-items: start; } /* cards keep their natural height (a tall diagram doesn't stretch its neighbor) */
 @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
 
 /* ---------- Skills ---------- */
@@ -696,8 +694,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     <a class="brand" href="#top" aria-label="Ruoshui Tian, back to top">rt<b>/</b><span class="full">water</span></a>
     <div class="nav-links" id="navLinks">
       <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#projects">Projects</a>
+      <a href="#work">Research &amp; Projects</a>
       <a href="#skills">Skills</a>
       <a href="#beyond">Beyond</a>
       <a href="#contact">Contact</a>
@@ -753,36 +750,12 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 
   <section id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <p class="kicker">Research &amp; engineering</p>
-      <h2 id="work-h">Selected Work</h2>
+      <h2 id="work-h">Research &amp; Projects</h2>
       <p class="lede">Exploring reliable machine learning, computational efficiency, and real-world AI deployment through research and engineering.</p>
-    </div>
-  </section>
-
-  <section id="research" aria-labelledby="research-h">
-    <div class="wrap">
-      <p class="kicker">Research</p>
-      <div class="sec-head">
-        <div>
-          <h2 id="research-h">Reliable ML under distribution shift</h2>
-          <p class="lede">Two ongoing projects on what happens when training and test data disagree, in medical imaging and in audio. Completed results and open objectives are marked separately.</p>
-        </div>
-      </div>
-      <div class="filters" data-filters role="group" aria-label="Filter research and projects by category"></div>
-      <div class="research-list" id="researchList"></div>
-      <p class="empty-note" id="researchEmpty" hidden>No research in this category. See projects below.</p>
-    </div>
-  </section>
-
-  <section id="projects" aria-labelledby="projects-h">
-    <div class="wrap">
-      <p class="kicker">Projects</p>
-      <h2 id="projects-h">Built, measured, deployed</h2>
-      <p class="lede">Computer vision, edge deployment, audio, and the full-stack work that puts models in front of people.</p>
-      <div class="filters" data-filters role="group" aria-label="Filter research and projects by category"></div>
-      <div id="featuredList" class="research-list"></div>
+      <div class="filters" id="filters" role="group" aria-label="Filter research and projects by category"></div>
+      <div class="research-list" id="wideList"></div>
       <div class="grid" id="projectGrid"></div>
-      <p class="empty-note" id="projectEmpty" hidden>No projects in this category.</p>
+      <p class="empty-note" id="workEmpty" hidden>Nothing in this category yet.</p>
       <p class="sr-only" id="filterStatus" aria-live="polite"></p>
     </div>
   </section>
@@ -957,37 +930,31 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         </div>
       </article>`;
   }
-  $("#researchList").innerHTML = DATA.research.map((r) => card(r, true)).join("");
-  $("#featuredList").innerHTML = DATA.projects.filter((p) => p.featured).map((p) => card(p, true)).join("");
-  $("#projectGrid").innerHTML = DATA.projects.filter((p) => !p.featured).map((p) => card(p, false)).join("");
+  // Featured + research items: full-width cards; other projects: 2-column grid.
+  const isWide = (i) => i.featured || i.categories.includes("Research");
+  $("#wideList").innerHTML = DATA.work.filter(isWide).map((i) => card(i, true)).join("");
+  $("#projectGrid").innerHTML = DATA.work.filter((i) => !isWide(i)).map((i) => card(i, false)).join("");
 
-  /* ---------- Filters (two synced bars; filter Research + Projects together) ---------- */
-  const allItems = [...DATA.research, ...DATA.projects];
-  const count = (f) => f === "All" ? allItems.length : allItems.filter((i) => i.categories.includes(f)).length;
-  $$("[data-filters]").forEach((bar) => {
-    bar.innerHTML = DATA.filters.map((f, i) =>
-      `<button type="button" class="chip-btn" data-f="${esc(f)}" aria-pressed="${i === 0}">${esc(f)}<span class="c" aria-label="${count(f)} items">${count(f)}</span></button>`
-    ).join("");
-    bar.addEventListener("click", (e) => {
-      const b = e.target.closest(".chip-btn");
-      if (b) applyFilter(b.dataset.f);
-    });
+  /* ---------- Filter (single bar) ---------- */
+  const count = (f) => f === "All" ? DATA.work.length : DATA.work.filter((i) => i.categories.includes(f)).length;
+  $("#filters").innerHTML = DATA.filters.map((f, i) =>
+    `<button type="button" class="chip-btn" data-f="${esc(f)}" aria-pressed="${i === 0}">${esc(f)}<span class="c" aria-label="${count(f)} items">${count(f)}</span></button>`
+  ).join("");
+  $("#filters").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip-btn");
+    if (b) applyFilter(b.dataset.f);
   });
 
   function applyFilter(f) {
     $$(".chip-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
-    let total = 0;
-    [["#researchList", "#researchEmpty"], ["#featuredList, #projectGrid", "#projectEmpty"]].forEach(([lists, empty]) => {
-      let shown = 0;
-      $$(lists.split(",").map((s) => s.trim() + " > .card").join(",")).forEach((c) => {
-        const ok = f === "All" || c.dataset.cats.split("|").includes(f);
-        c.hidden = !ok;
-        if (ok) { shown++; c.classList.add("in"); }
-      });
-      $(empty).hidden = shown > 0;
-      total += shown;
+    let shown = 0;
+    $$("#work .card").forEach((c) => {
+      const ok = f === "All" || c.dataset.cats.split("|").includes(f);
+      c.hidden = !ok;
+      if (ok) { shown++; c.classList.add("in"); }
     });
-    $("#filterStatus").textContent = `Showing ${total} item${total === 1 ? "" : "s"} for ${f}.`;
+    $("#workEmpty").hidden = shown > 0;
+    $("#filterStatus").textContent = `Showing ${shown} item${shown === 1 ? "" : "s"} for ${f}.`;
   }
 
   /* ---------- Skills ---------- */
