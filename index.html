@@ -49,9 +49,9 @@ const DATA = {
     links: {
       github: "",   // TODO: personal GitHub URL, e.g. "https://github.com/your-handle"
       linkedin: "", // TODO: LinkedIn URL, e.g. "https://www.linkedin.com/in/your-handle"
-      resume: ""    // TODO: "assets/resume.pdf" once the final PDF is added (the hero Resume button appears automatically)
+      resume: "assets/resume.pdf" // hero Resume button (opens in a new tab)
     },
-    portrait: "",    // TODO: "images/ruoshui-portrait.webp" once the photo is added (hero, right of the introduction)
+    portrait: "images/ruoshui-portrait.jpg", // hero, right of the introduction (960×1200, 4:5)
     portraitAlt: "Portrait of Ruoshui Tian",
     hknConfirmed: true, // shows the IEEE-HKN entry in Honors & Awards
     interests: [
@@ -262,6 +262,15 @@ const DATA = {
       categories: ["Web"],
       icon: "code",
       image: "",
+      // Vertical diagram: centered, width-limited so labels stay readable; click for full resolution.
+      gallery: [
+        {
+          src: "images/ivf-system-workflow.png", width: 754, height: 998, maxWidth: 460, center: true,
+          label: "System Workflow",
+          alt: "Flowchart: a user query is routed and parsed, classified by query type, risk level, and user profile, then given a response strategy; action selection by risk score leads to auto reply, assisted reply, or human-only manual review, followed by response delivery and a quality check that either saves to the knowledge base or reprocesses.",
+          caption: "System workflow illustrating query classification, risk assessment, personalized response strategies, and human-in-the-loop review."
+        }
+      ],
       metrics: [
         { value: "3", label: "Role-specific portals: Patient · Doctor · Volunteer" }
       ],
@@ -530,6 +539,7 @@ h2 { font-size: clamp(30px, 4.2vw, 42px); margin-bottom: 14px; }
 
 /* Gallery: full images, never cropped; click opens the lightbox */
 .gallery { display: grid; gap: 20px; margin: 20px 0 4px; }
+.fig.center { justify-self: center; width: 100%; }
 /* Split gallery: 60:40 side by side, equal-height frames, images contained + centered */
 .gallery.split { grid-template-columns: 3fr 2fr; gap: 16px; align-items: start; }
 .gallery.split .fig-link { height: clamp(200px, 22vw, 280px); display: flex; align-items: center; justify-content: center; }
@@ -873,7 +883,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 
   // Portrait (only when a file is set in DATA)
   if (has(P.portrait)) {
-    $("#heroPortrait").innerHTML = `<img src="${esc(P.portrait)}" alt="${esc(P.portraitAlt)}" width="800" height="1000" fetchpriority="high" onerror="this.remove()">`;
+    $("#heroPortrait").innerHTML = `<img src="${esc(P.portrait)}" alt="${esc(P.portraitAlt)}" width="960" height="1200" fetchpriority="high" onerror="this.remove()">`;
   }
 
   /* ---------- About ---------- */
@@ -907,7 +917,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       `<div class="metric"><span class="v">${esc(m.value)}</span><span class="l">${esc(m.label)}</span></div>`).join("")}</div>` : "";
     const note = has(item.metricNote) ? `<p class="metric-note">${esc(item.metricNote)}</p>` : "";
     const gallery = has(item.gallery) ? `<div class="gallery${item.galleryLayout === "split" ? " split" : ""}">${item.gallery.map((g, i) => `
-      <figure class="fig${i === 0 ? " primary" : ""}"${g.maxWidth ? ` style="max-width:${Number(g.maxWidth)}px"` : ""}>
+      <figure class="fig${i === 0 ? " primary" : ""}${g.center ? " center" : ""}"${g.maxWidth ? ` style="max-width:${Number(g.maxWidth)}px"` : ""}>
         <a class="fig-link" href="${esc(g.src)}" data-lightbox data-caption="${esc(g.caption)}" aria-label="View full-size image: ${esc(g.label || g.caption)}">
           <img src="${esc(g.src)}" alt="${esc(g.alt || g.caption)}" ${g.width ? `width="${g.width}" height="${g.height}"` : ""} loading="${i === 0 ? "eager" : "lazy"}" decoding="async" onerror="this.closest('figure').hidden=true">
           <span class="zoom" aria-hidden="true">Full size ⤢</span>
