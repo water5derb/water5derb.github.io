@@ -192,6 +192,21 @@ const DATA = {
       icon: "hand",
       image: "", // TODO (optional): e.g. "images/signify-demo.png"
       summary: "An AI-powered sign language recognition platform that helps deaf individuals and healthcare providers communicate.",
+      // gallery: first image is the primary preview; click any image for full resolution.
+      gallery: [
+        {
+          src: "images/signify-live-demo.webp", width: 2048, height: 986,
+          label: "Live application",
+          alt: "Signify running in a browser: a live webcam view labeled 'Recognition runs on this device' with capture controls, beside a conversation panel showing speaker and patient messages, a tap-to-speak control, and text-to-speech voice options.",
+          caption: "Live demonstration of browser-based ASL recognition and bidirectional communication."
+        },
+        {
+          src: "images/signify-interface-overview.webp", width: 818, height: 586, maxWidth: 560,
+          label: "Conceptual interface",
+          alt: "Simplified illustration of Signify: a live camera panel with a signing figure, a recognition result reading HELLO, and a doctor–patient conversation panel.",
+          caption: "Conceptual overview of Signify's sign language recognition and bidirectional communication interface."
+        }
+      ],
       metrics: [
         { value: "72.1%", label: "Top-1 accuracy · unseen signers" },
         { value: "85.3%", label: "Top-3 accuracy · unseen signers" },
@@ -874,7 +889,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       `<div class="metric"><span class="v">${esc(m.value)}</span><span class="l">${esc(m.label)}</span></div>`).join("")}</div>` : "";
     const note = has(item.metricNote) ? `<p class="metric-note">${esc(item.metricNote)}</p>` : "";
     const gallery = has(item.gallery) ? `<div class="gallery">${item.gallery.map((g, i) => `
-      <figure class="fig${i === 0 ? " primary" : ""}">
+      <figure class="fig${i === 0 ? " primary" : ""}"${g.maxWidth ? ` style="max-width:${Number(g.maxWidth)}px"` : ""}>
         <a class="fig-link" href="${esc(g.src)}" data-lightbox data-caption="${esc(g.caption)}" aria-label="View full-size image: ${esc(g.label || g.caption)}">
           <img src="${esc(g.src)}" alt="${esc(g.alt || g.caption)}" ${g.width ? `width="${g.width}" height="${g.height}"` : ""} loading="${i === 0 ? "eager" : "lazy"}" decoding="async" onerror="this.closest('figure').hidden=true">
           <span class="zoom" aria-hidden="true">Full size ⤢</span>
