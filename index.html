@@ -32,8 +32,8 @@
    - image: path to a real image, e.g. "images/signify-demo.png".
      Leave "" to show the compact icon header instead. If a path is set
      but the file is missing, the page falls back to the icon header.
-   - icon: "scan" | "wave" | "chip" | "eye" | "code" | "drum" | "hand"
-   - start: "YYYY-MM", used to sort the timeline (null = not on timeline).
+   - icon: "scan" | "wave" | "chip" | "eye" | "code" | "drum" | "hand" | "agents"
+   - requires: "hknConfirmed" hides an entry until that profile flag is true.
    - categories: drive the filter chips. Must match names in `filters`.
    - Research items use `completed` (done) and `ongoing` (in progress)
      lists so finished results and open objectives stay distinct.
@@ -69,13 +69,16 @@ const DATA = {
 
   education: [
     {
-      title: "B.S. Electrical & Computer Engineering",
+      title: "B.S. in Electrical and Computer Engineering",
       minors: "Minors in Computer Science and Data Science",
       org: "Worcester Polytechnic Institute",
       dates: "Sep 2023 – May 2027",
-      start: "2023-09",
-      gpa: "3.89 / 4.0",
-      honors: ["Dean's List (A/B Term 2025)"],
+      gpa: "3.89 / 4.0", // shown in the hero facts
+      // Honors & Awards list (dates right-aligned). `hero` = label used in the hero facts.
+      honors: [
+        { name: "Dean's List", date: "Fall 2025", hero: "Dean's List (A/B Term 2025)" },
+        { name: "IEEE-Eta Kappa Nu (IEEE-HKN)", date: "December 2026", requires: "hknConfirmed" }
+      ],
       logo: "images/wpi.png", // shown next to the university name ("" to hide)
       logoAlt: "Worcester Polytechnic Institute logo"
     }
@@ -94,7 +97,6 @@ const DATA = {
       title: "Domain Generalization and Model Optimization for MRI Segmentation",
       org: "Major Qualifying Project · CILS Lab",
       dates: "Aug 2026 – Present",
-      start: "2026-08",
       categories: ["Research", "Computer Vision"],
       icon: "scan",
       image: "", // TODO (optional): e.g. "images/mri-dice-chart.png"
@@ -122,7 +124,6 @@ const DATA = {
       title: "Audio Domain Generalization",
       org: "BASH Lab",
       dates: "May 2026 – Present",
-      start: "2026-05",
       categories: ["Research", "Audio"],
       icon: "wave",
       image: "", // TODO (optional): e.g. "images/audio-dg.png"
@@ -145,7 +146,6 @@ const DATA = {
       org: "Southern University of Science and Technology (SUSTech) · Shenzhen, China",
       role: "Research Assistant",
       dates: "Dec 2025 – Jan 2026",
-      start: "2025-12",
       categories: ["Research", "LLM & Agents"],
       icon: "agents",
       image: "",
@@ -188,7 +188,6 @@ const DATA = {
       org: "Team project",
       role: "Machine Learning & Backend Developer",
       dates: "Nov 2026 – Present",
-      start: "2026-11",
       categories: ["Computer Vision", "Edge AI", "Web"],
       icon: "hand",
       image: "", // TODO (optional): e.g. "images/signify-demo.png"
@@ -212,7 +211,6 @@ const DATA = {
       title: "Edge AI-Based Roadside Utility Detection on Raspberry Pi 5",
       org: "CILS Lab",
       dates: "Sep 2025 – Feb 2026",
-      start: "2025-09",
       categories: ["Edge AI", "Computer Vision"],
       icon: "eye",
       image: "", // TODO (optional): e.g. "images/yolo-detections.png"
@@ -231,7 +229,6 @@ const DATA = {
       title: "Visual Wake Words: Model Optimization & Edge Deployment",
       org: "ECE341X · Intro to AI Accelerators",
       dates: "Jan – Mar 2025",
-      start: "2025-01",
       categories: ["Edge AI", "Computer Vision"],
       icon: "chip",
       image: "", // TODO (optional): e.g. "images/vww-demo.gif"
@@ -250,7 +247,6 @@ const DATA = {
       title: "IVF Multi-Role App UI & Avatar Video Integration",
       org: "SUSTech · Shenzhen",
       dates: "Dec 2025 – Jan 2026",
-      start: "2025-12",
       categories: ["Web"],
       icon: "code",
       image: "",
@@ -269,7 +265,6 @@ const DATA = {
       title: "ML Music Transcription",
       org: "Course project", // TODO: confirm (course name?)
       dates: "Oct – Dec 2025",
-      start: "2025-10",
       categories: ["Audio"],
       icon: "drum",
       image: "",
@@ -288,16 +283,23 @@ const DATA = {
     "Domains": ["Machine Learning", "Computer Vision", "Domain Generalization", "Model Optimization", "Embedded Systems", "Signal Processing"]
   },
 
-  // `requires: "hknConfirmed"` hides an entry until that profile flag is true.
-  beyond: [
-    { group: "Community", name: "IEEE-Eta Kappa Nu (IEEE-HKN)", text: "Gamma Delta Chapter of the IEEE honor society.", requires: "hknConfirmed" },
-    { group: "Community", name: "Women in ECE (WECE)", text: "Part of WPI's community for women in electrical and computer engineering." },
-    { group: "Community", name: "Chinese Students Association", text: "Cultural community and connection on campus." },
-    { group: "Music", name: "African Drumming Club", text: "Ensemble percussion, where timing is a team effort. Rhythm also shows up in my drum onset transcription project." },
-    { group: "Music", name: "Band & ensemble coordination", text: "Coordinating band and ensemble music-making alongside engineering coursework." },
-    { group: "Athletics", name: "Club Tennis", text: "Staying active on court with WPI's tennis club." },
-    { group: "Interest", name: "Venetian architectural history", text: "How a city was engineered on water. A natural interest for someone called Water." }
-  ],
+  // Beyond the lab: names only. icon: "bolt" | "users" | "shuttle" | "ball" | "note" | "camera" | "mountain" | "drum"
+  beyond: {
+    "Organizations & Clubs": [
+      { name: "IEEE", icon: "bolt" },
+      { name: "WECE", icon: "users" },
+      { name: "Badminton Club", icon: "shuttle" },
+      { name: "Tennis Club", icon: "ball" },
+      { name: "Central AC Band", icon: "note" }
+    ],
+    "Personal Interests": [
+      { name: "Photography", icon: "camera" },
+      { name: "Badminton", icon: "shuttle" },
+      { name: "Tennis", icon: "ball" },
+      { name: "Rock Climbing", icon: "mountain" },
+      { name: "Drumming", icon: "drum" }
+    ]
+  },
 
   filters: ["All", "Research", "Edge AI", "Computer Vision", "Audio", "Web", "LLM & Agents"]
 };
@@ -458,20 +460,30 @@ h2 { font-size: clamp(30px, 4.2vw, 42px); margin-bottom: 14px; }
 }
 .goal .lbl { display: block; font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); margin-bottom: 4px; }
 .interests { margin-top: 28px; }
-.interests h3, .side h3 {
+.interests h3, .beyond h3 {
   font-family: var(--f-mono); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 12px;
 }
 .interests ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .interests li { padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 8px; font-size: 14.5px; background: var(--surface); }
 .interests li span { font-family: var(--f-mono); font-size: 12px; color: var(--accent); margin-right: 6px; }
-.side { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; background: var(--surface); align-self: start; }
-.side dl { margin: 0; }
-.side dt { font-family: var(--f-mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-.side dd { margin: 3px 0 16px; font-size: 15px; }
-.side dd:last-child { margin-bottom: 0; }
-.edu-org { display: flex; align-items: center; gap: 12px; margin: 8px 0 8px; }
-.edu-org img { width: 56px; height: 56px; flex: none; object-fit: contain; }
-@media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } .about-side { order: 2; } }
+@media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Education + Honors (résumé style, no cards) ---------- */
+#education { padding: clamp(48px, 7vw, 80px) 0; }
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(32px, 6vw, 88px); align-items: start; }
+.edu-grid h2 { font-size: clamp(24px, 2.6vw, 28px); margin: 0 0 20px; }
+.edu-entry { display: flex; align-items: center; gap: 16px; }
+.edu-entry img { width: 56px; height: 56px; flex: none; object-fit: contain; }
+.edu-body { flex: 1; min-width: 0; }
+.edu-body p { margin: 2px 0 0; color: var(--ink-2); font-size: 15.5px; }
+.res-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 16px; }
+.res-row strong { font-weight: 600; font-size: 17px; }
+.res-date { font-family: var(--f-mono); font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+.honors { margin: 0; padding-left: 20px; }
+.honors li { margin-bottom: 12px; font-size: 16px; }
+.honors li:last-child { margin-bottom: 0; }
+.honors li::marker { color: var(--accent); }
+@media (max-width: 760px) { .edu-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Filters ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; }
@@ -594,33 +606,15 @@ h2 { font-size: clamp(30px, 4.2vw, 42px); margin-bottom: 14px; }
 .skill-group .tags { padding-top: 10px; }
 @media (max-width: 900px) { .skills { grid-template-columns: 1fr; } }
 
-/* ---------- Timeline ---------- */
-.legend { display: flex; flex-wrap: wrap; gap: 16px; margin: -12px 0 28px; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.dot { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--muted); background: var(--bg); display: inline-block; }
-.dot.Research { border-color: var(--accent); background: var(--accent); }
-.dot.Project { border-color: var(--accent); }
-.dot.Education { border-color: var(--ink); background: var(--ink); }
-.timeline { list-style: none; margin: 0; padding: 0; position: relative; max-width: 780px; }
-.timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1px; background: var(--line-strong); }
-.tl-item { position: relative; padding: 0 0 28px 36px; }
-.tl-item:last-child { padding-bottom: 0; }
-.tl-item .dot { position: absolute; left: 0; top: 6px; width: 13px; height: 13px; }
-.tl-date { font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.tl-kind { padding: 0 7px; border: 1px solid var(--line); border-radius: 5px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
-.tl-title { font-weight: 600; font-size: 16.5px; margin: 3px 0 1px; }
-.tl-title a { text-decoration: none; }
-.tl-title a:hover { color: var(--accent); }
-.tl-org { color: var(--muted); font-size: 14.5px; }
-
-/* ---------- Beyond ---------- */
-.beyond { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.beyond article { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-.beyond .g { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }
-.beyond h3 { font-family: var(--f-body); font-weight: 600; font-size: 16px; letter-spacing: 0; margin: 4px 0 4px; line-height: 1.35; }
-.beyond p { margin: 0; color: var(--muted); font-size: 14.5px; }
-@media (max-width: 900px) { .beyond { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .beyond { grid-template-columns: 1fr; } }
+/* ---------- Beyond (names only, compact tags) ---------- */
+.beyond { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(32px, 6vw, 88px); }
+.beyond ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.beyond li {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line-strong);
+  border-radius: 8px; font-size: 14.5px; background: var(--surface);
+}
+.beyond li svg { width: 16px; height: 16px; flex: none; color: var(--accent); }
+@media (max-width: 760px) { .beyond { grid-template-columns: 1fr; } }
 
 /* ---------- Contact ---------- */
 .contact-box { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: end; }
@@ -666,7 +660,6 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       <a href="#research">Research</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
-      <a href="#timeline">Timeline</a>
       <a href="#beyond">Beyond</a>
       <a href="#contact">Contact</a>
     </div>
@@ -693,14 +686,26 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 
   <section id="about" aria-labelledby="about-h">
     <div class="wrap about-grid">
-      <div class="about-side reveal">
+      <div class="reveal">
         <p class="kicker" id="about-h">About</p>
-        <div class="side" id="eduCard"></div>
       </div>
       <div class="reveal">
         <div class="about-text" id="aboutText"></div>
         <p class="goal" id="aboutGoal"></p>
         <div class="interests"><h3>Primary interests</h3><ol id="interests"></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" aria-label="Education and honors">
+    <div class="wrap edu-grid">
+      <div class="reveal">
+        <h2 id="education-h">Education</h2>
+        <div id="eduList"></div>
+      </div>
+      <div class="reveal">
+        <h2 id="honors-h">Honors &amp; Awards</h2>
+        <ul class="honors" id="honorsList" aria-labelledby="honors-h"></ul>
       </div>
     </div>
   </section>
@@ -742,25 +747,11 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     </div>
   </section>
 
-  <section id="timeline" aria-labelledby="timeline-h">
-    <div class="wrap">
-      <p class="kicker">Timeline</p>
-      <h2 id="timeline-h">Education, research, and projects</h2>
-      <p class="lede">Most recent first.</p>
-      <div class="legend" aria-hidden="true">
-        <span><i class="dot Research"></i>Research</span>
-        <span><i class="dot Project"></i>Project</span>
-        <span><i class="dot Education"></i>Education</span>
-      </div>
-      <ol class="timeline" id="timelineList"></ol>
-    </div>
-  </section>
-
   <section id="beyond" aria-labelledby="beyond-h">
     <div class="wrap">
       <p class="kicker">Beyond the lab</p>
       <h2 id="beyond-h">Community, music, and court time</h2>
-      <p class="lede">Collaboration and creativity outside the lab, and a few interests that cross disciplines.</p>
+      <p class="lede">Organizations I'm part of, and what I do for fun.</p>
       <div class="beyond" id="beyondGrid"></div>
     </div>
   </section>
@@ -807,6 +798,13 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     eye: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M6 12s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4z"/><circle cx="12" cy="12" r="1.6"/>',
     code: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M10 12l-2 2 2 2M14 12l2 2-2 2"/>',
     drum: '<ellipse cx="12" cy="9" rx="7" ry="3"/><path d="M5 9v6c0 1.7 3.1 3 7 3s7-1.3 7-3V9M16 3l-3 5M8 3l3 5"/>',
+    bolt: '<path d="M13 2L4.5 13.5H11l-1 8.5 8.5-11.5H12z"/>',
+    users: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.5 4.5 2.8 4.5 5.8"/>',
+    shuttle: '<path d="M4 20l3.5-3.5"/><circle cx="8.5" cy="15.5" r="2"/><path d="M10 14l3-9 6 6-9 3M13 5l6 6M11.5 9.5l5 5"/>',
+    ball: '<circle cx="12" cy="12" r="9"/><path d="M5.7 5.6a9 9 0 0 1 0 12.8M18.3 5.6a9 9 0 0 0 0 12.8"/>',
+    note: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+    camera: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',
+    mountain: '<path d="M2.5 20l6.5-11 4 6.5 3-4.5 5.5 9z"/><path d="M7.5 11.5l1.5 1 1.5-1"/>',
     agents: '<circle cx="12" cy="5.5" r="2.5"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M10.7 7.7l-3.9 7.6M13.3 7.7l3.9 7.6M8 17.5h8"/>',
     hand: '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7c0 4-2.5 7-6 7-2.5 0-4-1.2-5.3-3.3L4 13.9a1.5 1.5 0 0 1 2.5-1.6L8 14.5"/>',
     gh: '<path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
@@ -825,7 +823,9 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   $("#heroRole").textContent = P.role;
   $("#heroName").innerHTML = `${esc(P.name)}<span class="nick">aka <b>${esc(P.nickname)}</b> · ${esc(P.location)}</span>`;
   $("#heroPos").textContent = P.positioning;
-  const facts = ["WPI ECE '27", "Minors: CS · Data Science", "GPA " + edu.gpa.split(" ")[0], ...(edu.honors || [])];
+  const visible = (x) => !x.requires || P[x.requires];
+  const facts = ["WPI ECE '27", "Minors: CS · Data Science", "GPA " + edu.gpa.split(" ")[0],
+    ...(edu.honors || []).filter((h) => visible(h) && h.hero).map((h) => h.hero)];
   if (P.hknConfirmed) facts.push("IEEE-HKN");
   $("#heroFacts").innerHTML = facts.map((f) => `<li>${esc(f)}</li>`).join("");
 
@@ -848,14 +848,19 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   $("#aboutText").innerHTML = P.about.map((s) => `<p>${esc(s)}</p>`).join("");
   $("#aboutGoal").innerHTML = `<span class="lbl">Long-term goal</span>${esc(P.goal)}`;
   $("#interests").innerHTML = P.interests.map((s, i) => `<li><span>${String(i + 1).padStart(2, "0")}</span>${esc(s)}</li>`).join("");
-  const honors = [...(edu.honors || [])];
-  if (P.hknConfirmed) honors.push("IEEE-HKN, Gamma Delta Chapter");
-  $("#eduCard").innerHTML = `<dl>
-    <dt>Education</dt><dd><div class="edu-org">${has(edu.logo) ? `<img src="${esc(edu.logo)}" alt="${esc(edu.logoAlt)}" width="56" height="56" onerror="this.remove()">` : ""}<strong>${esc(edu.org)}</strong></div>${esc(edu.title)}<br>${esc(edu.minors)}</dd>
-    <dt>Dates</dt><dd class="mono">${esc(edu.dates)}</dd>
-    <dt>GPA</dt><dd class="mono">${esc(edu.gpa)}</dd>
-    ${honors.length ? `<dt>Honors</dt><dd>${honors.map(esc).join("<br>")}</dd>` : ""}
-    <dt>Based in</dt><dd>${esc(P.location)}</dd></dl>`;
+
+  /* ---------- Education + Honors & Awards ---------- */
+  $("#eduList").innerHTML = DATA.education.map((e) => `
+    <div class="edu-entry">
+      ${has(e.logo) ? `<img src="${esc(e.logo)}" alt="${esc(e.logoAlt)}" width="56" height="56" onerror="this.remove()">` : ""}
+      <div class="edu-body">
+        <div class="res-row"><strong>${esc(e.org)}</strong><span class="res-date">${esc(e.dates)}</span></div>
+        <p>${esc(e.title)}</p>
+        ${has(e.minors) ? `<p>${esc(e.minors)}</p>` : ""}
+      </div>
+    </div>`).join("");
+  $("#honorsList").innerHTML = (edu.honors || []).filter(visible).map((h) =>
+    `<li><div class="res-row"><span>${esc(h.name)}</span>${has(h.date) ? `<span class="res-date">${esc(h.date)}</span>` : ""}</div></li>`).join("");
 
   /* ---------- Cards ---------- */
   function card(item, feature) {
@@ -950,26 +955,11 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       <div class="tags">${list.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
     </div>`).join("");
 
-  /* ---------- Timeline (built from DATA, newest first) ---------- */
-  const tl = [
-    ...DATA.education.map((e) => ({ ...e, kind: "Education", sub: [e.org, e.minors].join(" · ") })),
-    ...DATA.research.map((r) => ({ ...r, kind: "Research", sub: r.org })),
-    ...DATA.projects.map((p) => ({ ...p, kind: "Project", sub: p.org }))
-  ].filter((i) => has(i.start)).sort((a, b) => b.start.localeCompare(a.start));
-  $("#timelineList").innerHTML = tl.map((i) => `
-    <li class="tl-item reveal">
-      <i class="dot ${i.kind}" aria-hidden="true"></i>
-      <div class="tl-date"><span>${esc(i.dates)}</span><span class="tl-kind">${i.kind}</span></div>
-      <div class="tl-title">${i.id ? `<a href="#${esc(i.id)}">${esc(i.title)}</a>` : esc(i.title)}</div>
-      ${has(i.sub) ? `<div class="tl-org">${esc(i.sub)}</div>` : ""}
-    </li>`).join("");
-  // Timeline links jump to a card; make sure it is not hidden by an active filter.
-  $("#timelineList").addEventListener("click", (e) => { if (e.target.closest("a")) applyFilter("All"); });
-
-  /* ---------- Beyond ---------- */
-  $("#beyondGrid").innerHTML = DATA.beyond
-    .filter((b) => !b.requires || P[b.requires])
-    .map((b) => `<article class="reveal"><span class="g">${esc(b.group)}</span><h3>${esc(b.name)}</h3><p>${esc(b.text)}</p></article>`).join("");
+  /* ---------- Beyond (names only) ---------- */
+  $("#beyondGrid").innerHTML = Object.entries(DATA.beyond).map(([group, items]) => `
+    <div class="reveal"><h3>${esc(group)}</h3>
+      <ul>${items.map((b) => `<li>${b.icon ? icon(b.icon) : ""}${esc(b.name)}</li>`).join("")}</ul>
+    </div>`).join("");
 
   /* ---------- Contact (only links that exist are shown) ---------- */
   const em = $("#contactEmail");
