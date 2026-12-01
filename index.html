@@ -188,6 +188,8 @@ const DATA = {
       image: "", // TODO (optional): e.g. "images/signify-demo.png"
       summary: "An AI-powered sign language recognition platform that helps deaf individuals and healthcare providers communicate.",
       // gallery: first image is the primary preview; click any image for full resolution.
+      // galleryLayout "split": side by side (60:40) on desktop, stacked on mobile.
+      galleryLayout: "split",
       gallery: [
         {
           src: "images/signify-live-demo.webp", width: 2048, height: 986,
@@ -196,7 +198,7 @@ const DATA = {
           caption: "Live demonstration of browser-based ASL recognition and bidirectional communication."
         },
         {
-          src: "images/signify-interface-overview.webp", width: 818, height: 586, maxWidth: 560,
+          src: "images/signify-interface-overview.webp", width: 818, height: 586,
           label: "Conceptual interface",
           alt: "Simplified illustration of Signify: a live camera panel with a signing figure, a recognition result reading HELLO, and a doctor–patient conversation panel.",
           caption: "Conceptual overview of Signify's sign language recognition and bidirectional communication interface."
@@ -528,6 +530,15 @@ h2 { font-size: clamp(30px, 4.2vw, 42px); margin-bottom: 14px; }
 
 /* Gallery: full images, never cropped; click opens the lightbox */
 .gallery { display: grid; gap: 20px; margin: 20px 0 4px; }
+/* Split gallery: 60:40 side by side, equal-height frames, images contained + centered */
+.gallery.split { grid-template-columns: 3fr 2fr; gap: 16px; align-items: start; }
+.gallery.split .fig-link { height: clamp(200px, 22vw, 280px); display: flex; align-items: center; justify-content: center; }
+.gallery.split .fig-link img { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 760px) {
+  .gallery.split { grid-template-columns: 1fr; }
+  .gallery.split .fig-link { height: auto; }
+  .gallery.split .fig-link img { height: auto; }
+}
 .fig { margin: 0; }
 .fig[hidden] { display: none; }
 .fig-link { display: block; position: relative; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; }
@@ -895,7 +906,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     const metrics = has(item.metrics) ? `<div class="metrics">${item.metrics.map((m) =>
       `<div class="metric"><span class="v">${esc(m.value)}</span><span class="l">${esc(m.label)}</span></div>`).join("")}</div>` : "";
     const note = has(item.metricNote) ? `<p class="metric-note">${esc(item.metricNote)}</p>` : "";
-    const gallery = has(item.gallery) ? `<div class="gallery">${item.gallery.map((g, i) => `
+    const gallery = has(item.gallery) ? `<div class="gallery${item.galleryLayout === "split" ? " split" : ""}">${item.gallery.map((g, i) => `
       <figure class="fig${i === 0 ? " primary" : ""}"${g.maxWidth ? ` style="max-width:${Number(g.maxWidth)}px"` : ""}>
         <a class="fig-link" href="${esc(g.src)}" data-lightbox data-caption="${esc(g.caption)}" aria-label="View full-size image: ${esc(g.label || g.caption)}">
           <img src="${esc(g.src)}" alt="${esc(g.alt || g.caption)}" ${g.width ? `width="${g.width}" height="${g.height}"` : ""} loading="${i === 0 ? "eager" : "lazy"}" decoding="async" onerror="this.closest('figure').hidden=true">
