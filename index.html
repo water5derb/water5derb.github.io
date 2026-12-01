@@ -49,8 +49,10 @@ const DATA = {
     links: {
       github: "",   // TODO: personal GitHub URL, e.g. "https://github.com/your-handle"
       linkedin: "", // TODO: LinkedIn URL, e.g. "https://www.linkedin.com/in/your-handle"
-      resume: ""    // TODO: resume path or URL, e.g. "resume.pdf" (place the file next to index.html)
+      resume: ""    // TODO: "assets/resume.pdf" once the final PDF is added (the hero Resume button appears automatically)
     },
+    portrait: "",    // TODO: "images/ruoshui-portrait.webp" once the photo is added (hero, right of the introduction)
+    portraitAlt: "Portrait of Ruoshui Tian",
     hknConfirmed: false, // TODO: set to true once IEEE-HKN membership is confirmed
     interests: [
       "Reliable Machine Learning",
@@ -61,8 +63,8 @@ const DATA = {
     ],
     about: [
       "I'm an Electrical & Computer Engineering student at Worcester Polytechnic Institute, minoring in Computer Science and Data Science, and working toward a career as a Machine Learning / AI Engineer.",
-      "Most of my research is about reliability under distribution shift. I study how segmentation models transfer across MRI datasets, and how few-shot audio classifiers hold up on domains they have never seen.",
-      "I care just as much about cost. I have compressed and quantized vision models to run on a Raspberry Pi 5, and helped build Signify, where sign recognition runs in the browser on the user's own device."
+      "I am interested in developing machine learning systems that are reliable, computationally efficient, and practical to deploy. My research explores cross-dataset generalization in MRI segmentation and few-shot audio classification, with a focus on improving model robustness across unseen domains.",
+      "I also explore how model optimization and edge computing can make AI more accessible, from deploying lightweight computer vision models to enabling real-time, browser-based sign language recognition."
     ],
     goal: "Long term, I want to build AI systems that are reliable, computationally efficient, and accessible: systems that address real-world challenges and improve people's quality of life."
   },
@@ -82,13 +84,6 @@ const DATA = {
       logo: "images/wpi.png", // shown next to the university name ("" to hide)
       logoAlt: "Worcester Polytechnic Institute logo"
     }
-  ],
-
-  // Hero shortcuts: each one scrolls to evidence and applies a filter.
-  focus: [
-    { n: "01", title: "Reliable ML & domain generalization", text: "MRI segmentation and audio classification under cross-dataset and cross-domain shift.", href: "#research", filter: "Research" },
-    { n: "02", title: "Model optimization & edge AI", text: "Quantized, simplified vision models measured in MACs, memory, latency, and FPS on Raspberry Pi 5.", href: "#projects", filter: "Edge AI" },
-    { n: "03", title: "Real-world AI deployment", text: "Signify: in-browser ASL recognition for conversations between deaf patients and healthcare providers.", href: "#signify", filter: "All" }
   ],
 
   research: [
@@ -444,26 +439,34 @@ h2 { font-size: clamp(30px, 4.2vw, 42px); margin-bottom: 14px; }
 .btn.primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); }
 .btn svg { width: 16px; height: 16px; }
 
+/* Uppercase hero buttons: teal primary + outlined secondary */
+.btn.caps { font: 500 13.5px var(--f-mono); text-transform: uppercase; letter-spacing: .08em; padding: 0 20px; }
+.btn.caps .arr { display: inline-block; transition: transform .15s; }
+.btn.caps:hover .arr.r { transform: translateX(3px); }
+.btn.caps:hover .arr.d { transform: translateY(2px); }
+.btn.outline { background: transparent; }
+@media (max-width: 480px) { .btn.caps { font-size: 12px; letter-spacing: .05em; padding: 0 14px; } }
+
+/* Portrait (right of the introduction) */
+.hero-grid { align-items: center; }
+.hero-portrait { justify-self: end; width: 100%; max-width: 400px; }
 .hero-portrait:empty { min-height: 1px; }
-.focus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 16px; margin-top: clamp(48px, 7vw, 80px); }
-.focus a { align-content: start; } /* equal-height cards in a row: keep title + text top-aligned */
-.focus-label { grid-column: 1 / -1; font-family: var(--f-mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; margin: 0 0 2px; }
-.focus a {
-  display: grid; grid-template-columns: auto 1fr auto; gap: 4px 14px; align-items: start;
-  text-decoration: none; padding: 15px 18px; border: 1px solid var(--line); border-radius: var(--radius);
-  background: var(--surface); transition: border-color .15s;
+.hero-portrait img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  border-radius: 16px; border: 1px solid var(--line); background: var(--surface-2);
 }
-.focus a:hover { border-color: var(--accent); }
-.focus .n { font-family: var(--f-mono); font-size: 12px; color: var(--accent); padding-top: 3px; grid-row: span 2; }
-.focus .t { font-weight: 600; font-size: 15.5px; }
-.focus .d { grid-column: 2; color: var(--muted); font-size: 14px; line-height: 1.5; }
-.focus .arrow { grid-row: 1 / span 2; grid-column: 3; color: var(--muted); align-self: center; transition: transform .15s, color .15s; }
-.focus a:hover .arrow { transform: translateX(3px); color: var(--accent); }
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; align-items: start; }
+  .hero-portrait { justify-self: start; max-width: 300px; }
   .hero-portrait:empty { display: none; } /* no blank gap on small screens until a portrait is added */
-  .focus { grid-template-columns: 1fr; }
 }
+
+/* Selected Work: one heading over Research + Projects */
+#work { padding-bottom: 0; }
+#work h2 { font-size: clamp(34px, 5vw, 52px); margin-bottom: 12px; }
+#work .lede { margin-bottom: 0; }
+#work + section { border-top: 0; padding-top: clamp(36px, 5vw, 56px); }
+#research h2, #projects h2 { font-size: clamp(24px, 3vw, 32px); }
 
 /* ---------- About ---------- */
 .about-grid { display: grid; grid-template-columns: 1fr 1.9fr; gap: clamp(28px, 5vw, 72px); }
@@ -695,10 +698,9 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
           <p class="positioning" id="heroPos"></p>
           <div class="btns" id="heroBtns"></div>
         </div>
-        <!-- Reserved for a future portrait, e.g. <img src="images/portrait.jpg" alt="Portrait of Ruoshui Tian">. Intentionally empty. -->
+        <!-- Portrait: set DATA.profile.portrait to show it here. Empty until then. -->
         <div class="hero-portrait" id="heroPortrait"></div>
       </div>
-      <nav class="focus" id="focus" aria-label="Focus areas"></nav>
     </div>
   </section>
 
@@ -725,6 +727,14 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <h2 id="honors-h">Honors &amp; Awards</h2>
         <ul class="honors" id="honorsList" aria-labelledby="honors-h"></ul>
       </div>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <p class="kicker">Research &amp; engineering</p>
+      <h2 id="work-h">Selected Work</h2>
+      <p class="lede">Exploring reliable machine learning, computational efficiency, and real-world AI deployment through research and engineering.</p>
     </div>
   </section>
 
@@ -843,20 +853,17 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   $("#heroPos").textContent = P.positioning;
   const visible = (x) => !x.requires || P[x.requires];
 
-  const btn = (label, url, ic, primary) => has(url)
-    ? `<a class="btn${primary ? " primary" : ""}" href="${esc(url)}"${ext(url)}>${icon(ic)}${label}${extSr(url)}</a>` : "";
+  // Hero buttons: Explore Selected Work (scrolls to #work) + Resume (PDF in a new tab; hidden until set)
   $("#heroBtns").innerHTML =
-    btn("View work", "#research", "grid", true) +
-    btn("Resume", P.links.resume, "doc") +
-    btn("GitHub", P.links.github, "gh") +
-    btn("LinkedIn", P.links.linkedin, "in") +
-    btn("Email", "mailto:" + P.email, "mail");
+    `<a class="btn caps primary" href="#work">Explore selected work <span class="arr r" aria-hidden="true">→</span></a>` +
+    (has(P.links.resume)
+      ? `<a class="btn caps outline" href="${esc(P.links.resume)}" target="_blank" rel="noopener">Resume <span class="arr d" aria-hidden="true">↓</span><span class="sr-only"> (PDF, opens in a new tab)</span></a>`
+      : "");
 
-  $("#focus").innerHTML = `<p class="focus-label">Where to look</p>` + DATA.focus.map((f) => `
-    <a href="${f.href}" data-filter="${esc(f.filter)}">
-      <span class="n" aria-hidden="true">${f.n}</span><span class="t">${esc(f.title)}</span>
-      <span class="d">${esc(f.text)}</span><span class="arrow" aria-hidden="true">→</span>
-    </a>`).join("");
+  // Portrait (only when a file is set in DATA)
+  if (has(P.portrait)) {
+    $("#heroPortrait").innerHTML = `<img src="${esc(P.portrait)}" alt="${esc(P.portraitAlt)}" width="800" height="1000" fetchpriority="high" onerror="this.remove()">`;
+  }
 
   /* ---------- About ---------- */
   $("#aboutText").innerHTML = P.about.map((s) => `<p>${esc(s)}</p>`).join("");
@@ -961,7 +968,6 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     });
     $("#filterStatus").textContent = `Showing ${total} item${total === 1 ? "" : "s"} for ${f}.`;
   }
-  $$("#focus a").forEach((a) => a.addEventListener("click", () => applyFilter(a.dataset.filter)));
 
   /* ---------- Skills ---------- */
   $("#skillsGrid").innerHTML = Object.entries(DATA.skills).map(([g, list]) => `
