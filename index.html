@@ -73,10 +73,10 @@ const DATA = {
       minors: "Minors in Computer Science and Data Science",
       org: "Worcester Polytechnic Institute",
       dates: "Sep 2023 – May 2027",
-      gpa: "3.89 / 4.0", // shown in the hero facts
-      // Honors & Awards list (dates right-aligned). `hero` = label used in the hero facts.
+      gpa: "3.89 / 4.0", // not currently displayed on the page
+      // Honors & Awards list (dates right-aligned).
       honors: [
-        { name: "Dean's List", date: "Fall 2025", hero: "Dean's List (A/B Term 2025)" },
+        { name: "Dean's List", date: "Fall 2025" },
         { name: "IEEE-Eta Kappa Nu (IEEE-HKN)", date: "December 2026", requires: "hknConfirmed" }
       ],
       logo: "images/wpi.png", // shown next to the university name ("" to hide)
@@ -417,13 +417,7 @@ h2 { font-size: clamp(30px, 4.2vw, 42px); margin-bottom: 14px; }
 .hero .role { font-family: var(--f-mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
 .hero h1 { font-size: clamp(44px, 7vw, 84px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.04; }
 .hero .nick { display: block; font-size: 15px; font-family: var(--f-mono); font-weight: 400; color: var(--muted); letter-spacing: 0; margin-top: 16px; }
-.hero .nick b { color: var(--accent); font-weight: 500; }
-.positioning { font-size: clamp(17px, 1.9vw, 20px); line-height: 1.6; margin: 24px 0; max-width: 36em; color: var(--ink-2); }
-.facts { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 28px; list-style: none; }
-.facts li {
-  font-family: var(--f-mono); font-size: 13px; padding: 4px 11px; border: 1px solid var(--line);
-  border-radius: 999px; background: var(--surface);
-}
+.positioning { font-size: clamp(17px, 1.9vw, 20px); line-height: 1.6; margin: 24px 0 32px; max-width: 36em; color: var(--ink-2); }
 .btns { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 10px;
@@ -677,7 +671,6 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <p class="role" id="heroRole"></p>
         <h1 id="heroName"></h1>
         <p class="positioning" id="heroPos"></p>
-        <ul class="facts" id="heroFacts" aria-label="Quick facts"></ul>
         <div class="btns" id="heroBtns"></div>
       </div>
       <nav class="focus" id="focus" aria-label="Focus areas"></nav>
@@ -821,13 +814,9 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   /* ---------- Hero ---------- */
   const edu = DATA.education[0];
   $("#heroRole").textContent = P.role;
-  $("#heroName").innerHTML = `${esc(P.name)}<span class="nick">aka <b>${esc(P.nickname)}</b> · ${esc(P.location)}</span>`;
+  $("#heroName").innerHTML = `${esc(P.name)}<span class="nick">${esc(P.location)}</span>`;
   $("#heroPos").textContent = P.positioning;
   const visible = (x) => !x.requires || P[x.requires];
-  const facts = ["WPI ECE '27", "Minors: CS · Data Science", "GPA " + edu.gpa.split(" ")[0],
-    ...(edu.honors || []).filter((h) => visible(h) && h.hero).map((h) => h.hero)];
-  if (P.hknConfirmed) facts.push("IEEE-HKN");
-  $("#heroFacts").innerHTML = facts.map((f) => `<li>${esc(f)}</li>`).join("");
 
   const btn = (label, url, ic, primary) => has(url)
     ? `<a class="btn${primary ? " primary" : ""}" href="${esc(url)}"${ext(url)}>${icon(ic)}${label}${extSr(url)}</a>` : "";
