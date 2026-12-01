@@ -236,6 +236,35 @@ const DATA = {
       links: { code: "", demo: "", site: "" }
     },
     {
+      id: "ivf",
+      wide: true,       // full-width card
+      layout: "side",   // text left, workflow diagram right (60:40)
+      title: "IVF Multi-Role App UI & Avatar Video Integration",
+      org: "SUSTech · Shenzhen",
+      dates: "Dec 2025 – Jan 2026",
+      categories: ["Web"],
+      icon: "code",
+      image: "",
+      // Vertical diagram: centered, width-limited so labels stay readable; click for full resolution.
+      gallery: [
+        {
+          src: "images/ivf-system-workflow.png", width: 754, height: 998, maxWidth: 460, center: true,
+          label: "System Workflow",
+          alt: "Flowchart: a user query is routed and parsed, classified by query type, risk level, and user profile, then given a response strategy; action selection by risk score leads to auto reply, assisted reply, or human-only manual review, followed by response delivery and a quality check that either saves to the knowledge base or reprocesses.",
+          caption: "System workflow illustrating query classification, risk assessment, personalized response strategies, and human-in-the-loop review."
+        }
+      ],
+      metrics: [
+        { value: "3", label: "Role-specific portals: Patient · Doctor · Volunteer" }
+      ],
+      bullets: [
+        "Built role-specific Patient / Doctor / Volunteer portals in React/Next.js + TypeScript.",
+        "Integrated an avatar-video generation workflow so updated video content is reliably fetched and displayed."
+      ],
+      tags: ["React", "Next.js", "TypeScript", "Healthcare"],
+      links: { code: "", demo: "", site: "" }
+    },
+    {
       id: "roadside",
       title: "Edge AI-Based Roadside Utility Detection on Raspberry Pi 5",
       org: "CILS Lab",
@@ -269,33 +298,6 @@ const DATA = {
         "Applied progressive LR scheduling and augmentation, architectural simplification, and INT8 quantization-aware training."
       ],
       tags: ["Edge AI", "Quantization", "MobileNet", "Raspberry Pi"],
-      links: { code: "", demo: "", site: "" }
-    },
-    {
-      id: "ivf",
-      title: "IVF Multi-Role App UI & Avatar Video Integration",
-      org: "SUSTech · Shenzhen",
-      dates: "Dec 2025 – Jan 2026",
-      categories: ["Web"],
-      icon: "code",
-      image: "",
-      // Vertical diagram: centered, width-limited so labels stay readable; click for full resolution.
-      gallery: [
-        {
-          src: "images/ivf-system-workflow.png", width: 754, height: 998, maxWidth: 460, center: true,
-          label: "System Workflow",
-          alt: "Flowchart: a user query is routed and parsed, classified by query type, risk level, and user profile, then given a response strategy; action selection by risk score leads to auto reply, assisted reply, or human-only manual review, followed by response delivery and a quality check that either saves to the knowledge base or reprocesses.",
-          caption: "System workflow illustrating query classification, risk assessment, personalized response strategies, and human-in-the-loop review."
-        }
-      ],
-      metrics: [
-        { value: "3", label: "Role-specific portals: Patient · Doctor · Volunteer" }
-      ],
-      bullets: [
-        "Built role-specific Patient / Doctor / Volunteer portals in React/Next.js + TypeScript.",
-        "Integrated an avatar-video generation workflow so updated video content is reliably fetched and displayed."
-      ],
-      tags: ["React", "Next.js", "TypeScript", "Healthcare"],
       links: { code: "", demo: "", site: "" }
     },
     {
@@ -556,6 +558,14 @@ h2 { font-size: clamp(30px, 4.2vw, 42px); margin-bottom: 14px; }
 /* Gallery: full images, never cropped; click opens the lightbox */
 .gallery { display: grid; gap: 20px; margin: 20px 0 4px; }
 .fig.center { justify-self: center; width: 100%; }
+/* Side layout: text left, figure right (60:40); figure height capped, aspect ratio kept */
+.side-layout { display: grid; grid-template-columns: 3fr 2fr; gap: 32px; align-items: start; }
+.side-text { display: flex; flex-direction: column; min-width: 0; }
+.side-media .gallery { margin: 0; }
+.side-media .fig { max-width: none !important; }
+.side-media .fig-link { display: flex; justify-content: center; }
+.side-media .fig-link img { width: auto; max-width: 100%; max-height: 380px; }
+@media (max-width: 760px) { .side-layout { grid-template-columns: 1fr; gap: 20px; } }
 /* Split gallery: 60:40 side by side, equal-height frames, images contained + centered */
 .gallery.split { grid-template-columns: var(--cols, 3fr 2fr); gap: 16px; align-items: start; }
 .gallery.split .fig-link { height: var(--frame-h, clamp(200px, 22vw, 280px)); display: flex; align-items: center; justify-content: center; }
@@ -940,19 +950,23 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     return `
       <article class="card reveal${feature ? " feature" : ""}" id="${esc(item.id)}" data-cats="${esc(item.categories.join("|"))}" aria-labelledby="${esc(item.id)}-t">
         ${media}
-        <div class="card-body">
-          ${meta ? `<div class="meta">${meta}</div>` : ""}
+        <div class="card-body">${(() => {
+          const head = `${meta ? `<div class="meta">${meta}</div>` : ""}
           <h3 id="${esc(item.id)}-t">${esc(item.title)}</h3>
           ${has(item.role) ? `<p class="role-line">Role: <b>${esc(item.role)}</b></p>` : ""}
-          ${has(item.summary) ? `<p class="summary">${esc(item.summary)}</p>` : ""}
-          ${gallery}${metrics}${note}${lists}${datasets}
-          ${has(item.tags) ? `<div class="tags">${item.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
-          ${links.length ? `<div class="card-links">${links.join("")}</div>` : ""}
+          ${has(item.summary) ? `<p class="summary">${esc(item.summary)}</p>` : ""}`;
+          const tail = `${has(item.tags) ? `<div class="tags">${item.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+          ${links.length ? `<div class="card-links">${links.join("")}</div>` : ""}`;
+          // layout "side": text on the left, gallery on the right (stacks on mobile)
+          return item.layout === "side" && gallery
+            ? `<div class="side-layout"><div class="side-text">${head}${metrics}${note}${lists}${datasets}${tail}</div><div class="side-media">${gallery}</div></div>`
+            : `${head}${gallery}${metrics}${note}${lists}${datasets}${tail}`;
+        })()}
         </div>
       </article>`;
   }
-  // Featured + research items: full-width cards; other projects: 2-column grid.
-  const isWide = (i) => i.featured || i.categories.includes("Research");
+  // Featured, research, and `wide` items: full-width cards; other projects: 2-column grid.
+  const isWide = (i) => i.featured || i.wide || i.categories.includes("Research");
   $("#wideList").innerHTML = DATA.work.filter(isWide).map((i) => card(i, true)).join("");
   $("#projectGrid").innerHTML = DATA.work.filter((i) => !isWide(i)).map((i) => card(i, false)).join("");
 
