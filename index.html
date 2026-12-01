@@ -53,7 +53,7 @@ const DATA = {
     },
     portrait: "",    // TODO: "images/ruoshui-portrait.webp" once the photo is added (hero, right of the introduction)
     portraitAlt: "Portrait of Ruoshui Tian",
-    hknConfirmed: false, // TODO: set to true once IEEE-HKN membership is confirmed
+    hknConfirmed: true, // shows the IEEE-HKN entry in Honors & Awards
     interests: [
       "Reliable Machine Learning",
       "Domain Generalization",
@@ -78,8 +78,8 @@ const DATA = {
       gpa: "3.89 / 4.0", // not currently displayed on the page
       // Honors & Awards list (dates right-aligned).
       honors: [
-        { name: "Dean's List", date: "Fall 2025" },
-        { name: "IEEE-Eta Kappa Nu (IEEE-HKN)", date: "December 2026", requires: "hknConfirmed" }
+        { name: "Dean's List" },
+        { name: "IEEE-Eta Kappa Nu (IEEE-HKN)", requires: "hknConfirmed" }
       ],
       logo: "images/wpi.png", // shown next to the university name ("" to hide)
       logoAlt: "Worcester Polytechnic Institute logo"
