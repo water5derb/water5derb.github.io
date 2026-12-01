@@ -75,7 +75,9 @@ const DATA = {
       dates: "Sep 2023 – May 2027",
       start: "2023-09",
       gpa: "3.89 / 4.0",
-      honors: ["Dean's List (A/B Term 2025)"]
+      honors: ["Dean's List (A/B Term 2025)"],
+      logo: "images/wpi.png", // shown next to the university name ("" to hide)
+      logoAlt: "Worcester Polytechnic Institute logo"
     }
   ],
 
@@ -135,6 +137,45 @@ const DATA = {
       ],
       ongoing: [], // TODO (optional): add current objectives
       tags: ["PyTorch", "MAML", "DANN", "Test-Time Adaptation", "Audio"],
+      links: { code: "", demo: "", site: "" }
+    },
+    {
+      id: "sustech-sim",
+      title: "LLM-Based Multi-Agent Simulation for Health Intervention Strategies at SUSTech",
+      org: "Southern University of Science and Technology (SUSTech) · Shenzhen, China",
+      role: "Research Assistant",
+      dates: "Dec 2025 – Jan 2026",
+      start: "2025-12",
+      categories: ["Research", "LLM & Agents"],
+      icon: "agents",
+      image: "",
+      summary: "Developed an LLM-driven multi-agent simulation framework to investigate constraint-based health intervention strategies in domestic environments, exploring how behavioral constraints influence agents' health outcomes and satisfaction over time.",
+      // gallery: shown uncropped inside the card; first image is the primary preview.
+      // Visitors can click any image to view it at full resolution.
+      gallery: [
+        {
+          src: "images/sustech-multi-agent-environment.webp", width: 1570, height: 400,
+          label: "Simulation environment",
+          alt: "Three pixel-art floor plans of homes with bedrooms, bathrooms, kitchens, and living rooms, each with simulated agents moving between rooms.",
+          caption: "2D domestic sandbox environments for LLM-based multi-agent behavioral simulation."
+        },
+        {
+          src: "images/sustech-health-simulation-results.webp", width: 1544, height: 778,
+          label: "Simulated results",
+          alt: "Six line charts over 90 days: health score (left) and satisfaction (right) for HIGH, MEDIUM, and LOW intervention settings, at initial health scores of 90, 75, and 60.",
+          caption: "90-day simulated health and satisfaction trajectories across different initial health conditions and intervention settings."
+        }
+      ],
+      metrics: [],
+      metricNote: "All results are simulation outcomes produced by LLM-driven agents in a 2D sandbox. They are not real-world or clinical outcomes.",
+      completed: [
+        "Contributed to training and implementing an LLM-driven multi-agent simulation framework for health intervention research.",
+        "Built a 2D sandbox environment incorporating domestic spaces, interactive objects, and behavioral constraints to support agent-based simulations.",
+        "Implemented health and satisfaction dynamics using penalty-based behavioral scoring.",
+        "Evaluated simulated health and satisfaction trajectories across different initial health conditions and intervention settings over a 90-day period."
+      ],
+      ongoing: [],
+      tags: ["Large Language Models", "Multi-Agent Simulation", "Agent-Based Modeling", "Behavioral Modeling", "Health Intervention Strategies", "2D Simulation Environment"],
       links: { code: "", demo: "", site: "" }
     }
   ],
@@ -258,7 +299,7 @@ const DATA = {
     { group: "Interest", name: "Venetian architectural history", text: "How a city was engineered on water. A natural interest for someone called Water." }
   ],
 
-  filters: ["All", "Research", "Edge AI", "Computer Vision", "Audio", "Web"]
+  filters: ["All", "Research", "Edge AI", "Computer Vision", "Audio", "Web", "LLM & Agents"]
 };
 </script>
 
@@ -428,6 +469,8 @@ h2 { font-size: clamp(30px, 4.2vw, 42px); margin-bottom: 14px; }
 .side dt { font-family: var(--f-mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 .side dd { margin: 3px 0 16px; font-size: 15px; }
 .side dd:last-child { margin-bottom: 0; }
+.edu-org { display: flex; align-items: center; gap: 12px; margin: 8px 0 8px; }
+.edu-org img { width: 56px; height: 56px; flex: none; object-fit: contain; }
 @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } .about-side { order: 2; } }
 
 /* ---------- Filters ---------- */
@@ -452,6 +495,36 @@ h2 { font-size: clamp(30px, 4.2vw, 42px); margin-bottom: 14px; }
 .card[hidden] { display: none; }
 .media { position: relative; background: var(--surface-2); border-bottom: 1px solid var(--line); }
 .media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* Gallery: full images, never cropped; click opens the lightbox */
+.gallery { display: grid; gap: 20px; margin: 20px 0 4px; }
+.fig { margin: 0; }
+.fig[hidden] { display: none; }
+.fig-link { display: block; position: relative; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; }
+.fig-link img { display: block; width: 100%; height: auto; }
+.fig-link .zoom {
+  position: absolute; right: 10px; bottom: 10px; font: 500 12px var(--f-mono); padding: 4px 9px; border-radius: 6px;
+  background: rgba(21, 23, 26, .78); color: #fff; opacity: 0; transition: opacity .15s;
+}
+.fig-link:hover .zoom, .fig-link:focus-visible .zoom { opacity: 1; }
+@media (hover: none) { .fig-link .zoom { opacity: 1; } }
+.fig figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+.fig figcaption b {
+  display: block; font: 500 11.5px var(--f-mono); text-transform: uppercase; letter-spacing: .07em; color: var(--accent); margin-bottom: 2px;
+}
+
+/* Lightbox */
+.lightbox { border: 0; padding: 0; background: transparent; color: #e8ebed; max-width: min(96vw, 1600px); max-height: 94vh; overflow: visible; }
+.lightbox::backdrop { background: rgba(8, 10, 12, .88); }
+.lightbox img { display: block; max-width: 100%; max-height: calc(94vh - 64px); width: auto; height: auto; margin: 0 auto; background: #fff; border-radius: 8px; }
+.lb-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 2px 0; font-size: 14px; }
+.lb-bar a { font: 500 13px var(--f-mono); color: #7fdccf; white-space: nowrap; }
+.lb-close {
+  position: fixed; top: 14px; right: 14px; width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+  background: rgba(255, 255, 255, .12); color: #fff; border: 1px solid rgba(255, 255, 255, .3); font-size: 22px; line-height: 1;
+}
+.lb-close:hover { background: rgba(255, 255, 255, .22); }
+@media (max-width: 560px) { .lb-bar { flex-direction: column; gap: 6px; } }
 .media.empty { display: flex; align-items: center; gap: 12px; padding: 14px 22px; }
 .media .ph {
   width: 38px; height: 38px; border-radius: 9px; display: grid; place-items: center; flex: none;
@@ -705,6 +778,12 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   </section>
 </main>
 
+<dialog class="lightbox" id="lightbox" aria-label="Full-size image">
+  <button type="button" class="lb-close" id="lbClose" aria-label="Close full-size image">×</button>
+  <img id="lbImg" alt="">
+  <div class="lb-bar"><span id="lbCap"></span><a id="lbOpen" href="#" target="_blank" rel="noopener">Open original ↗<span class="sr-only"> (opens in a new tab)</span></a></div>
+</dialog>
+
 <footer>
   <div class="wrap">
     <span id="footName"></span>
@@ -728,6 +807,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     eye: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M6 12s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4z"/><circle cx="12" cy="12" r="1.6"/>',
     code: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M10 12l-2 2 2 2M14 12l2 2-2 2"/>',
     drum: '<ellipse cx="12" cy="9" rx="7" ry="3"/><path d="M5 9v6c0 1.7 3.1 3 7 3s7-1.3 7-3V9M16 3l-3 5M8 3l3 5"/>',
+    agents: '<circle cx="12" cy="5.5" r="2.5"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M10.7 7.7l-3.9 7.6M13.3 7.7l3.9 7.6M8 17.5h8"/>',
     hand: '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7c0 4-2.5 7-6 7-2.5 0-4-1.2-5.3-3.3L4 13.9a1.5 1.5 0 0 1 2.5-1.6L8 14.5"/>',
     gh: '<path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
     doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
@@ -771,7 +851,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   const honors = [...(edu.honors || [])];
   if (P.hknConfirmed) honors.push("IEEE-HKN, Gamma Delta Chapter");
   $("#eduCard").innerHTML = `<dl>
-    <dt>Education</dt><dd><strong>${esc(edu.org)}</strong><br>${esc(edu.title)}<br>${esc(edu.minors)}</dd>
+    <dt>Education</dt><dd><div class="edu-org">${has(edu.logo) ? `<img src="${esc(edu.logo)}" alt="${esc(edu.logoAlt)}" width="56" height="56" onerror="this.remove()">` : ""}<strong>${esc(edu.org)}</strong></div>${esc(edu.title)}<br>${esc(edu.minors)}</dd>
     <dt>Dates</dt><dd class="mono">${esc(edu.dates)}</dd>
     <dt>GPA</dt><dd class="mono">${esc(edu.gpa)}</dd>
     ${honors.length ? `<dt>Honors</dt><dd>${honors.map(esc).join("<br>")}</dd>` : ""}
@@ -789,6 +869,14 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     const metrics = has(item.metrics) ? `<div class="metrics">${item.metrics.map((m) =>
       `<div class="metric"><span class="v">${esc(m.value)}</span><span class="l">${esc(m.label)}</span></div>`).join("")}</div>` : "";
     const note = has(item.metricNote) ? `<p class="metric-note">${esc(item.metricNote)}</p>` : "";
+    const gallery = has(item.gallery) ? `<div class="gallery">${item.gallery.map((g, i) => `
+      <figure class="fig${i === 0 ? " primary" : ""}">
+        <a class="fig-link" href="${esc(g.src)}" data-lightbox data-caption="${esc(g.caption)}" aria-label="View full-size image: ${esc(g.label || g.caption)}">
+          <img src="${esc(g.src)}" alt="${esc(g.alt || g.caption)}" ${g.width ? `width="${g.width}" height="${g.height}"` : ""} loading="${i === 0 ? "eager" : "lazy"}" decoding="async" onerror="this.closest('figure').hidden=true">
+          <span class="zoom" aria-hidden="true">Full size ⤢</span>
+        </a>
+        <figcaption>${has(g.label) ? `<b>${esc(g.label)}</b>` : ""}${esc(g.caption)}</figcaption>
+      </figure>`).join("")}</div>` : "";
     const li = (arr) => arr.map((b) => `<li>${esc(b)}</li>`).join("");
 
     let lists = "";
@@ -816,7 +904,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
           <h3 id="${esc(item.id)}-t">${esc(item.title)}</h3>
           ${has(item.role) ? `<p class="role-line">Role: <b>${esc(item.role)}</b></p>` : ""}
           ${has(item.summary) ? `<p class="summary">${esc(item.summary)}</p>` : ""}
-          ${metrics}${note}${lists}${datasets}
+          ${gallery}${metrics}${note}${lists}${datasets}
           ${has(item.tags) ? `<div class="tags">${item.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
           ${links.length ? `<div class="card-links">${links.join("")}</div>` : ""}
         </div>
@@ -909,6 +997,23 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   });
   if (mq.addEventListener) mq.addEventListener("change", syncThemeLabel);
   syncThemeLabel();
+
+  /* ---------- Lightbox (full-resolution images; falls back to a plain link) ---------- */
+  const lb = $("#lightbox");
+  if (lb && typeof lb.showModal === "function") {
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-lightbox]");
+      if (!a) return;
+      e.preventDefault();
+      $("#lbImg").src = a.href;
+      $("#lbImg").alt = a.querySelector("img").alt;
+      $("#lbCap").textContent = a.dataset.caption || "";
+      $("#lbOpen").href = a.href;
+      lb.showModal();
+    });
+    $("#lbClose").addEventListener("click", () => lb.close());
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+  }
 
   /* ---------- Subtle reveal + nav state ---------- */
   const reveals = $$(".reveal");
